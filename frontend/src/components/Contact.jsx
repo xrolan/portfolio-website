@@ -1,12 +1,20 @@
 import React, { useState } from 'react';
-import { Github, Linkedin, Twitter, Instagram, Mail, Send, MapPin } from 'lucide-react';
+import {
+  Github,
+  Linkedin,
+  Twitter,
+  Instagram,
+  Mail,
+  Send,
+  MapPin,
+} from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { useToast } from '../hooks/use-toast';
 import { personalInfo, socialLinks } from '../mock';
 
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5050';
+const API_URL = process.env.REACT_APP_API_URL;
 
 const Contact = () => {
   const { toast } = useToast();

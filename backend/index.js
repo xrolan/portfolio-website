@@ -14,7 +14,7 @@ app.use(
       if (!origin) return callback(null, true);
 
       if (
-        origin === 'http://localhost:3000' ||
+        origin === process.env.REACT_APP_API_URL_FE ||
         origin.includes('.ngrok-free.app') ||
         origin.includes('.ngrok-free.dev')
       ) {
@@ -69,7 +69,7 @@ ${message}
   }
 });
 
-const PORT = 5050;
+const PORT = process.env.PORT;
 
 app.listen(PORT, () => {
   console.log(`Backend running on http://localhost:${PORT}`);
