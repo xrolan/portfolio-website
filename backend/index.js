@@ -15,6 +15,7 @@ app.use(
 
       if (
         origin === process.env.REACT_APP_API_URL_FE ||
+        origin.includes('.vercel.app') ||
         origin.includes('.ngrok-free.app') ||
         origin.includes('.ngrok-free.dev')
       ) {
