@@ -151,7 +151,7 @@ export const projects = [
       'Integrating Dify with MCP enables automated email communication by connecting the AI-powered Dify platform with the Managed Cloud Platform. This setup allows emails to be generated and sent efficiently based on triggers or workflows defined in MCP, streamlining notifications and customer interactions',
     technologies: ['LLM', 'Ollama', 'Automation', 'MCP', 'Chatbot'],
     image:
-      'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&h=600&fit=crop',
+      'image/difyMCP_email.png',
     github: 'https://github.com/xrolan/integrate-dify-with-MCP',
     demo: null,
   },
@@ -163,7 +163,7 @@ export const projects = [
       'Integrating N8N with Instagram automates workflows by connecting Instagram actions—like posting, commenting, or messaging—with other apps and services. This allows for efficient content management, engagement tracking, and streamlined social media operations without manual effort',
     technologies: ['LLM', 'Ollama', 'Automation', 'POstgreSQL'],
     image:
-      'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&h=600&fit=crop',
+      'image/n8n_instagram.png',
     github: 'https://github.com/xrolan/N8N-instagram-integration-project',
     demo: null,
   },

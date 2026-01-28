@@ -111,9 +111,6 @@ app.post(
     body('honeypot').isEmpty().withMessage('Bot detected'),
   ],
   async (req, res) => {
-    // if (req.body.honeypot) {
-    //   return res.status(400).json({ error: 'Bot detected' });
-    // }
     const { name, email, message } = req.body;
     console.log('Incoming request body:', req.body);
 
@@ -161,7 +158,7 @@ ${message}
   },
 );
 
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 5050;
 
 app.listen(PORT, () => {
   console.log(`Backend running on http://localhost:${PORT}`);
