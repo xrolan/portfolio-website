@@ -2,21 +2,53 @@ import express from 'express';
 import nodemailer from 'nodemailer';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import rateLimit from 'express-rate-limit';
+import { body, validationResult } from 'express-validator';
+import dns from 'dns';
+import { promisify } from 'util';
+
+import { createRequire } from 'module';
+const require = createRequire(import.meta.url);
+const disposableDomains = require('disposable-email-domains');
 
 dotenv.config();
 
 const app = express();
 
-// ✅ CORS — ngrok + localhost safe
+const resolveMx = promisify(dns.resolveMx);
+
+async function validateEmail(email) {
+  const domain = email.split('@')[1];
+
+  // Cek disposable email
+  if (disposableDomains.includes(domain)) {
+    return {
+      valid: false,
+      reason: 'Temporary email addresses are not allowed.',
+    };
+  }
+
+  // Cek MX record
+  try {
+    const addresses = await resolveMx(domain);
+    if (!addresses || addresses.length === 0) {
+      return { valid: false, reason: 'Email domain does not exist.' };
+    }
+    return { valid: true };
+  } catch (err) {
+    return { valid: false, reason: 'Email domain does not exist.' };
+  }
+}
+
+const allowedOrigins = [process.env.REACT_APP_API_URL_FE];
+console.log('Allowed Origins:', allowedOrigins);
 app.use(
   cors({
     origin: (origin, callback) => {
       if (!origin) return callback(null, true);
 
       if (
-        origin === process.env.REACT_APP_API_URL_FE ||
-        origin.includes('.vercel.app') ||
-        origin.includes('.ngrok-free.app') ||
+        allowedOrigins.includes(origin) ||
         origin.includes('.ngrok-free.dev')
       ) {
         return callback(null, true);
@@ -35,40 +67,99 @@ app.get('/', (req, res) => {
 
 app.use(express.json());
 
-app.post('/contact', async (req, res) => {
-  const { name, email, message } = req.body;
-  console.log('Incoming request body:', req.body);
-
-  try {
-    const transporter = nodemailer.createTransport({
-      host: 'smtp.gmail.com',
-      port: 587,
-      secure: false,
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
-      },
+const contactLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 3,
+  handler: (req, res) => {
+    res.status(429).json({
+      success: false,
+      error: 'Terlalu banyak percobaan. Silakan coba lagi dalam 15 menit.',
+      retryAfter: '15 minutes',
     });
+  },
+  standardHeaders: true, // Kirim header RateLimit-*
+  legacyHeaders: false,
+});
 
-    await transporter.sendMail({
-      from: `"Portfolio Contact" <${process.env.EMAIL_USER}>`,
-      to: process.env.EMAIL_USER,
-      subject: `New message from ${name}`,
-      text: `
+app.post(
+  '/contact',
+  contactLimiter,
+  [
+    // Sanitize and validate - PREVENTS INJECTION
+    body('name')
+      .trim()
+      .isLength({ min: 2, max: 50 })
+      .withMessage('Name must be 2-50 characters')
+      .escape() // Removes HTML/script tags
+      .matches(/^[a-zA-Z\s'-]+$/)
+      .withMessage('Name contains invalid characters'),
+
+    body('email')
+      .trim()
+      .isEmail()
+      .withMessage('Invalid email')
+      .normalizeEmail()
+      .isLength({ max: 50 }),
+
+    body('message')
+      .trim()
+      .isLength({ min: 10, max: 1000 })
+      .withMessage('Message must be 10-1000 characters')
+      .escape() // Removes HTML/script tags
+      .blacklist('<>'), // Additional XSS protection
+
+    body('honeypot').isEmpty().withMessage('Bot detected'),
+  ],
+  async (req, res) => {
+    // if (req.body.honeypot) {
+    //   return res.status(400).json({ error: 'Bot detected' });
+    // }
+    const { name, email, message } = req.body;
+    console.log('Incoming request body:', req.body);
+
+    // ✅ Validate email
+    const emailCheck = await validateEmail(email);
+    if (!emailCheck.valid) {
+      console.log("Email validation failed:", emailCheck.reason);
+      return res.status(400).json({
+        success: false,
+        error: emailCheck.reason,
+      });
+    }else{
+      console.log('Email validation succeed');
+    }
+
+    try {
+      const transporter = nodemailer.createTransport({
+        host: 'smtp.gmail.com',
+        port: 587,
+        secure: false,
+        auth: {
+          user: process.env.EMAIL_USER,
+          pass: process.env.EMAIL_PASS,
+        },
+      });
+
+      await transporter.sendMail({
+        from: `"Portfolio Contact" <${process.env.EMAIL_USER}>`,
+        to: process.env.EMAIL_USER,
+        subject: `New message from ${name}`,
+        text: `
 Name: ${name}
 Email: ${email}
 
 Message:
 ${message}
 `,
-    });
+      });
 
-    res.status(200).json({ success: true });
-  } catch (err) {
-    console.error('Email error:', err);
-    res.status(500).json({ success: false });
-  }
-});
+      res.status(200).json({ success: true });
+    } catch (err) {
+      console.error('Email error:', err);
+      res.status(500).json({ success: false });
+    }
+  },
+);
 
 const PORT = process.env.PORT;
 

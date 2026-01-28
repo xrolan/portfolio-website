@@ -41,12 +41,22 @@ const Contact = () => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          // 'ngrok-skip-browser-warning': 'true',
         },
         body: JSON.stringify(formData),
       });
 
-      if (!res.ok) throw new Error();
+      if (!res.ok) {
+        if (res.status === 429) {
+          toast({
+            title: 'Too many requests',
+            description: 'You have sent 3 messages. Please try again in 15 minutes.',
+            variant: 'destructive',
+          });
+        } else {
+          throw new Error();
+        }
+        return;
+      }
 
       toast({
         title: 'Message sent!',
@@ -152,6 +162,8 @@ const Contact = () => {
                   value={formData.name}
                   onChange={handleChange}
                   required
+                  minLength={2}
+                  maxLength={50}
                   placeholder='John Doe'
                   className='border-gray-300 focus:border-black focus:ring-black'
                 />
@@ -171,6 +183,9 @@ const Contact = () => {
                   value={formData.email}
                   onChange={handleChange}
                   required
+                  maxLength={50}
+                  pattern='[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$'
+                  title='Please enter a valid email address'
                   placeholder='john@example.com'
                   className='border-gray-300 focus:border-black focus:ring-black'
                 />
@@ -189,11 +204,30 @@ const Contact = () => {
                   value={formData.message}
                   onChange={handleChange}
                   required
+                  minLength={10}
+                  maxLength={1000}
                   rows={5}
                   placeholder='Tell me about your project...'
                   className='border-gray-300 focus:border-black focus:ring-black resize-none'
                 />
               </div>
+
+              {/* Hidden honeypot field for bot protection */}
+              <input
+                type='text'
+                name='honeypot'
+                value=''
+                onChange={() => {}}
+                style={{
+                  position: 'absolute',
+                  left: '-9999px',
+                  width: '1px',
+                  height: '1px',
+                }}
+                tabIndex={-1}
+                autoComplete='off'
+                aria-hidden='true'
+              />
 
               <Button
                 type='submit'

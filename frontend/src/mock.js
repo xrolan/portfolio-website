@@ -67,13 +67,12 @@ export const skills = {
 export const projects = [
   {
     id: 1,
-    title: 'AI For Accessibility Predicting Distamce',
+    title: 'AI For Accessibility Predicting Distance',
     category: 'AI/ML',
     description:
       'Developed an intelligent AI distance detection for guide blind people from origin to destination position',
     technologies: ['Python', 'YOLOV4', 'ASP.NET', 'C#'],
-    image:
-      'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=600&fit=crop',
+    image: '/image/fotoLombaHackathon.jpg',
     github: 'https://github.com/xrolan/SafePath_AIdistanceDetection',
     demo: null,
   },
@@ -84,8 +83,7 @@ export const projects = [
     description:
       'Built a scalable health service platform for Clinic to provide a responsive UI/UX for limited access area',
     technologies: ['Java', 'Android Studio', 'Firebase', 'Gradle'],
-    image:
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop',
+    image: 'image/sunib_clinic_image.png',
     github: 'https://github.com/xrolan/sunib_clinic',
     demo: null,
   },
@@ -96,8 +94,7 @@ export const projects = [
     description:
       'Using AI in Neural Network Model for face recognition to detect intruder for home security',
     technologies: ['Python', 'Computer Vision', 'Neural Network'],
-    image:
-      'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&h=600&fit=crop',
+    image: 'image/homeSecurityUsingNN.png',
     github: 'https://github.com/xrolan/FaceRecognitionIntruderAlarm',
     demo: null,
   },
@@ -108,8 +105,7 @@ export const projects = [
     description:
       'Full-stack marketplace with integration for Quiz, all for the purpose of University knowledge and scholarship information',
     technologies: ['dotnet', 'PHP', 'JavaScript', 'CSS', 'C#'],
-    image:
-      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop',
+    image: 'image/gamificationbinus.png',
     github: 'https://github.com/xrolan/projectMarketingBinus',
     demo: null,
   },
@@ -126,8 +122,7 @@ export const projects = [
       'Streamlit',
       'LLM Models',
     ],
-    image:
-      'https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?w=800&h=600&fit=crop',
+    image: '/image/meetingSummarizer.png',
     github: 'https://github.com/xrolan/projectIntern_MeetingSummarizer',
     demo: null,
   },
@@ -144,8 +139,7 @@ export const projects = [
       'Microsoft SQL Server',
       'MongoDB',
     ],
-    image:
-      'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&h=600&fit=crop',
+    image: 'image/grafanaDataVisualization.jpeg',
     github: 'https://github.com/xrolan/Grafana-Data-Visualization',
     demo: null,
   },
