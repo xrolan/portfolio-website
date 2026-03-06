@@ -2,6 +2,7 @@ import express from 'express';
 import nodemailer from 'nodemailer';
 import cors from 'cors';
 import dotenv from 'dotenv';
+dotenv.config();
 import rateLimit from 'express-rate-limit';
 import { body, validationResult } from 'express-validator';
 import dns from 'dns';
@@ -11,7 +12,21 @@ import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const disposableDomains = require('disposable-email-domains');
 
-dotenv.config();
+import pkg from 'pg';
+
+const { Pool } = pkg;
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: {
+    rejectUnauthorized: false, // required for Supabase
+  },
+  // or manually:
+  // user: process.env.DB_USER,
+  // host: process.env.DB_HOST,
+  // database: process.env.DB_NAME,
+  // password: process.env.DB_PASS,
+  // port: 5432,
+});
 
 const app = express();
 
@@ -42,6 +57,7 @@ async function validateEmail(email) {
 
 const allowedOrigins = [process.env.REACT_APP_API_URL_FE];
 console.log('Allowed Origins:', allowedOrigins);
+console.log('DATABASE_URL:', process.env.DATABASE_URL);
 app.use(
   cors({
     origin: (origin, callback) => {
@@ -56,7 +72,7 @@ app.use(
 
       return callback(new Error('Not allowed by CORS'));
     },
-    methods: ['POST', 'OPTIONS'],
+    methods: ['GET', 'POST', 'OPTIONS'],
     allowedHeaders: ['Content-Type'],
   }),
 );
@@ -117,12 +133,12 @@ app.post(
     // ✅ Validate email
     const emailCheck = await validateEmail(email);
     if (!emailCheck.valid) {
-      console.log("Email validation failed:", emailCheck.reason);
+      console.log('Email validation failed:', emailCheck.reason);
       return res.status(400).json({
         success: false,
         error: emailCheck.reason,
       });
-    }else{
+    } else {
       console.log('Email validation succeed');
     }
 
@@ -157,6 +173,29 @@ ${message}
     }
   },
 );
+
+app.get('/visitors', async (req, res) => {
+  console.log('DATABASE_URL:', process.env.DATABASE_URL);
+
+  try {
+    const result = await pool.query(`
+      UPDATE visitor_counter
+      SET total_visitors = total_visitors + 1
+      WHERE id = 1
+      RETURNING total_visitors;
+    `);
+
+    res.json({
+      success: true,
+      total: result.rows[0].total_visitors,
+    });
+  } catch (error) {
+    console.error('Visitor counter error:', error);
+    res.status(500).json({ success: false });
+  }
+});
+
+console.log('Visitor endpoint called');
 
 const PORT = process.env.PORT || 5050;
 

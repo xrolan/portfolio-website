@@ -13,10 +13,14 @@ const About = () => {
       <div className='max-w-7xl mx-auto px-6 lg:px-8'>
         <div className='grid lg:grid-cols-2 gap-12 lg:gap-16 items-center'>
           {/* Left: Image/Graphic */}
-          <div className='relative w-[500px] h-[500px] rounded-2xl overflow-hidden'>
-            <svg width='500' height='500'>
+          <div className='relative w-full h-full rounded-2xl overflow-hidden justify-center mx-auto'>
+            <svg
+              viewBox='0 0 500 500'
+              className='w-full h-full'
+              preserveAspectRatio='xMidYMid slice'
+            >
               <image
-                href='/image/profileImage1.png'
+                href='/image/profileImage2.png'
                 width='500'
                 height='500'
                 preserveAspectRatio='xMidYMid slice'
@@ -32,9 +36,6 @@ const About = () => {
                 </div>
               </div>
             </div> */}
-            {/* Decorative elements */}
-            <div className='absolute -top-4 -left-4 w-24 h-24 border-2 border-black/10 rounded-full'></div>
-            <div className='absolute -bottom-4 -right-4 w-32 h-32 border-2 border-black/10 rounded-full'></div>
           </div>
 
           {/* Right: Content */}

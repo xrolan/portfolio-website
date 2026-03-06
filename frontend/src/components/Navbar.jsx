@@ -103,9 +103,10 @@ const Navbar = () => {
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className='text-sm font-medium text-gray-300 hover:text-white transition-colors'
+                className='relative text-sm font-medium text-gray-300 hover:text-white transition-colors group'
               >
                 {item.label}
+                <span className='absolute left-1/2 -translate-x-1/2 -bottom-1 h-[2px] w-0 bg-white transition-all duration-300 group-hover:w-full'></span>
               </button>
             ))}
             <Button

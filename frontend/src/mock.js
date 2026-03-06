@@ -47,6 +47,8 @@ export const skills = {
     'Scikit-learn',
     'Hugging Face',
     'OpenAI API',
+    'Gemini API',
+    'Antrhopic API',
     'SciPy',
   ],
   dataScience: [

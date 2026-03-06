@@ -75,7 +75,7 @@ const Hero = () => {
           </div>
 
           {/* Name and role */}
-          <h1 className='text-5xl sm:text-6xl lg:text-7xl font-bold mb-6 tracking-tight'>
+          <h1 className='text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-gray-900'>
             {personalInfo.name}
           </h1>
 
@@ -132,7 +132,7 @@ const Hero = () => {
           </div>
 
           {/* Scroll indicator */}
-          <div className='absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce'>
+          <div className='absolute bottom-8 -translate-x-1/2 animate-bounce flex items-center'>
             <ArrowDown className='w-6 h-6 text-gray-400' />
           </div>
         </div>
