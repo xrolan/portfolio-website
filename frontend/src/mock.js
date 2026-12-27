@@ -173,6 +173,28 @@ export const projects = [
 
 export const experience = [
   {
+    id: 6,
+    company: 'SuperFK (SUPERFUTUREKOMPANY)',
+    role: 'Full Stack Developer',
+    duration: 'Nov 2026 - Present',
+    location: 'Indonesia · On-site · Full-time',
+    achievements: [
+      'Develop and deliver front-end and back-end software for international clients',
+      'Work on AI software development and continuous integration and delivery (CI/CD)',
+    ],
+  },
+  {
+    id: 5,
+    company: 'PT CIMB Niaga Tbk',
+    role: 'IT Automation and Performance Testing Engineer',
+    duration: 'Apr 2026 - Nov 2026',
+    location: 'Tangerang Selatan, Banten, Indonesia · On-site',
+    achievements: [
+      'Automated tests and analyzed results to verify system accuracy on a large-scale banking project',
+      'Built real-time dashboards with testing managers to track test progress and results, helping the QA team spot defects and high-risk areas sooner',
+    ],
+  },
+  {
     id: 1,
     company: 'BINUS University',
     role: 'Education Mentor 2025',

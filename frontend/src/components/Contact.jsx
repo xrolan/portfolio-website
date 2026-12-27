@@ -66,7 +66,7 @@ const Contact = () => {
       setFormData({ name: '', email: '', message: '' });
     } catch {
       toast({
-        title: 'Failed to send message (still in development comming soon)',
+        title: 'Failed to send message (still in development coming soon)',
         variant: 'destructive',
       });
     } finally {
